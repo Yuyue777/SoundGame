@@ -3,10 +3,11 @@ let ctx, scene, voices = [], statusBox;
 let keys = {};
 let audioBuffers = [];
 let playing = false;
+let homeVoice;
 
 // heading is in radians from +x; π/2 faces +y (forward)
 const START =  { x: 0, y: 0, heading: Math.PI / 2};
-let player =  {...START};
+let player;
 const speed = 3; // meters per second
 const turnspeed = 2;
 
@@ -20,11 +21,13 @@ const HOME_DISTANCE = 13;
 //between NEAR and FAR -> partial proximity effect
 const NEAR_PROXIMITY = 0.5;
 const FAR_PROXIMITY = 3;
-
+const WIN_RADIUS = 0.5;
 
 document.getElementById('map-button').addEventListener('click', toggleMinimap);
 document.getElementById('start').addEventListener('click', start);
 document.getElementById('end').addEventListener('click', end);
+document.getElementById('play-again').addEventListener('click', start);
+document.getElementById('menu').addEventListener('click',() => showScreen('title-screen'));
 
 window.addEventListener('keydown', (e) => {
   keys[e.key] = true;
@@ -88,6 +91,9 @@ function tick(now) {
 
   setVoiceProximities();
   // setStatus(dt);
+  if (distanceToVoice(homeVoice) <= WIN_RADIUS){
+    win();
+  }
 
   drawMinimap(player, voices, 4); // 4 = homeIndex, which voice is the home sound
 
@@ -101,11 +107,7 @@ function setVoiceProximities(){
   //calculate distance from the voice
   //tell the voice how close to it you are 
    for (const voice of voices) {
-    const voicePosition  = voice.getPosition();
-    const xDistance = voicePosition[0] - player.x;
-    const yDistance = voicePosition[1] - player.y;
-    const distance = Math.hypot(xDistance,yDistance);
-
+    const distance =distanceToVoice(voice);
     const far = voice.far ?? FAR_PROXIMITY;
     const near = voice.near ?? NEAR_PROXIMITY;
 
@@ -122,8 +124,17 @@ function setVoiceProximities(){
    }
 }
 
+function distanceToVoice(voice){
+  const voicePosition  = voice.getPosition();
+  const xDistance = voicePosition[0] - player.x;
+  const yDistance = voicePosition[1] - player.y;
+  return Math.hypot(xDistance,yDistance);
+}
+
 
 async function start() {
+  document.getElementById('minimap').hidden = true;
+  
   statusBox = document.getElementById('status');
 
   if (ctx == null) {
@@ -132,11 +143,12 @@ async function start() {
     await loadAudioBuffers();
   }
 
+  player =  {...START};
 
   voices.forEach((voice) => voice.stop());
   const enemyPositions = getEnemyPositions();  
   const homePosition =  positionAround(HOME_DISTANCE, randomBetween(0,2 * Math.PI));
-  const homeVoice = makeHomeVoice(audioBuffers[4],audioBuffers[5], homePosition);
+  homeVoice = makeHomeVoice(audioBuffers[4],audioBuffers[5], homePosition);
   voices = [
     makeLoopVoice(audioBuffers[0], enemyPositions[0]), 
     makeLoopVoice(audioBuffers[1], enemyPositions[1]), 
@@ -487,6 +499,11 @@ function makeHomeVoice(mainBuffer,padBuffer, position = [0,0], volume = 0.5) {
   };
 }
 
+function win(){
+  voices.forEach((voice) => voice.stop());
+  showScreen('won-screen');
+  playing = false;
+}
 
 function end(){
   voices.forEach((voice) => voice.stop());
