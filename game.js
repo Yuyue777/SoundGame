@@ -5,9 +5,14 @@ let audioBuffers = [];
 let playing = false;
 
 // heading is in radians from +x; π/2 faces +y (forward)
-let player = { x: 0, y: -2, heading: Math.PI / 2};
+const START =  { x: 0, y: 0, heading: Math.PI / 2};
+let player =  {...START};
 const speed = 3; // meters per second
 const turnspeed = 2;
+
+//range of distance of Enemies
+const ENEMY_DISTANCES = [ [3.5, 5], [6, 7.5], [8, 9.5], [10, 11.5] ]; 
+const HOME_DISTANCE = 13;
 
 //Proximity range for enemies voices
 //equal or smaller than NEAR -> full proximity effect
@@ -129,12 +134,14 @@ async function start() {
 
 
   voices.forEach((voice) => voice.stop());
-  const homeVoice = makeHomeVoice(audioBuffers[4],audioBuffers[5], [5.5, 7.5]);
+  const enemyPositions = getEnemyPositions();  
+  const homePosition =  positionAround(HOME_DISTANCE, randomBetween(0,2 * Math.PI));
+  const homeVoice = makeHomeVoice(audioBuffers[4],audioBuffers[5], homePosition);
   voices = [
-    makeLoopVoice(audioBuffers[0], [-3.34, -3.74]), 
-    makeLoopVoice(audioBuffers[1], [5.26, -0.78]), 
-    makeLoopVoice(audioBuffers[2], [-3.8, 3.67]),
-    makeLoopVoice(audioBuffers[3], [2.84, 4]),
+    makeLoopVoice(audioBuffers[0], enemyPositions[0]), 
+    makeLoopVoice(audioBuffers[1], enemyPositions[1]), 
+    makeLoopVoice(audioBuffers[2], enemyPositions[2]),
+    makeLoopVoice(audioBuffers[3], enemyPositions[3]),
     homeVoice, 
   ];
   homeVoice.far = 8;
@@ -148,6 +155,34 @@ async function start() {
   showScreen('playing-screen');
 
 }
+
+function getEnemyPositions(){
+  positions = [];
+
+  for (const distanceRange of ENEMY_DISTANCES){
+
+    const distance = randomBetween(distanceRange[0], distanceRange[1]);
+    const angle =   randomBetween(0, 2 * Math.PI);
+    const position = positionAround(distance, angle);
+    positions.push(position);
+  }
+  return positions;
+}
+
+
+function  randomBetween(min, max){
+  let result;  
+  result =  Math.random() * (max - min )+ min; 
+  return result;
+}
+
+function positionAround(distance, angle){
+  const x  = START.x +distance* Math.cos(angle);
+  const y = START.y + distance* Math.sin(angle);
+  return [x, y]
+}
+
+
 
 async function loadAudioBuffers(){
   const soundPaths = ["Sounds/ScaryLoop1.wav", "Sounds/ScaryLoop2.wav", "Sounds/ScaryLoop3.wav", "Sounds/ScaryLoop4.wav", "Sounds/home.mp3", "Sounds/home_averaged.wav"];
