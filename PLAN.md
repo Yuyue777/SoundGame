@@ -418,6 +418,65 @@ can confirm before moving on.
       this is the one key handled directly in `keydown` rather than in
       `tick`. It's a one-off toggle, not a held key, so checking it every
       frame would flicker. Ignore `e.repeat`.
+   7. **Arrow-key pad.** Four pixel-art arrow keys centered low on the
+      playing screen, in keyboard layout (up on top; left, down, right
+      below). Each one lights up pink while its key is held, so a
+      watcher (or an interviewer) can see what the player is doing.
+      This is the first time Susie writes screen art herself: a builder
+      in `decor.js`, rules in `style.css`, and one function in
+      `game.js`. Each substep ends with something visible.
+      1. **One keycap.** In `index.html`, add an empty
+         `<div id="arrow-pad" aria-hidden="true">` on the playing screen.
+         In `decor.js`, write `buildArrowPad()`. It uses `addBlock` to
+         make one `.key` div inside the pad and gives it the id
+         `key-ArrowUp`. Call it next to `buildNightStars()`. In
+         `style.css`, position `#arrow-pad` (`left: 50%`, `top: 560px`,
+         `transform: translateX(-50%)`) and give `.key` a 3px
+         `#5B2A86` border. Verify: one empty purple square.
+      2. **Four keys in a grid.** Loop over the four key names to make
+         four cells with ids `key-ArrowUp`, `key-ArrowLeft` and so on.
+         Make `#arrow-pad` a CSS grid of 3 columns × 2 rows of 72px with
+         an 8px gap, and place each id with `grid-area` (for example
+         `#key-ArrowUp { grid-area: 1 / 2; }`). New idea: CSS grid. Ask
+         her to predict where each key lands before reloading.
+      3. **Light up held keys.** In `game.js`, write `showHeldArrows()`:
+         for each of the four key names, call
+         `document.getElementById('key-' + key).classList.toggle('lit', keys[key] === true)`,
+         then call it from `tick`. Add a `.key.lit` rule (pink
+         `#FF6FB5` fill, `#FFF7FC` border, `4px 4px 0 0 #7B3FB0`
+         shadow, the same look as PRESS START). Teaching points: the
+         loop updates the screen from `keys`, just as it updates the
+         player, so the input handlers still only record state. Ask why
+         it says `=== true` (a key that has never been pressed is
+         `undefined`, not `false`). Verify by holding up and left
+         together, which should light both keys.
+      4. **A pixel arrow from a text grid.** Draw an up arrow as a list
+         of 7 strings, 7 characters each, where `#` is a pixel:
+         ```
+         ...#...
+         ..###..
+         .#####.
+         #######
+         ..###..
+         ..###..
+         ..###..
+         ```
+         In each key, add an `.arrow` div (56×56px, inset 5px). Loop over
+         rows, then over characters, and for each `#` add an 8×8 `.px`
+         block at `left: x * 8`, `top: y * 8`. Ask her to predict the
+         size of the arrow before drawing it. It's the same block-by-block
+         approach as the title stars in `buildTitleStars`. For now every
+         key shows an up arrow. Pixels are `#5B2A86`, and `#2A1248` on a
+         lit key (`.key.lit .px`).
+      5. **Rotate each arrow.** Turn the key list into `[key, angle]`
+         pairs (`0`, `-90`, `180`, `90`) and give each `.arrow`
+         `transform: rotate(...)`. Ask why the rotation goes on the inner
+         `.arrow` and not the `.key` (the lit key's shadow would rotate
+         with it).
+      6. *(Optional.)* **Curved arrows for turning.** Left and right
+         turn the player in place rather than moving sideways, so a
+         curved arrow would describe them better. This needs a second
+         text grid, plus `scaleX(-1)` to mirror it for the other key.
 
 That's the target for the portfolio version.
 
