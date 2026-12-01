@@ -1,0 +1,28 @@
+/* Separate from style.css, which turns off scrolling for the game. */
+
+body {
+  margin: 0;
+  padding: 32px 20px;
+  background: #0A0510;
+  color: #E9D8FF;
+  font: 18px/1.6 'Silkscreen', monospace;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px;
+  background: #140A22;
+  border: 6px solid #5B2A86;
+}
+
+h1, h2 {
+  font-family: 'Press Start 2P', monospace;
+  line-height: 1.4;
+}
+h1 { margin-top: 0; font-size: 28px; text-shadow: 3px 3px 0 #7B3FB0; }
+h2 { margin-top: 40px; font-size: 16px; color: #FF9FD2; }
+
+ul { padding-left: 24px; }
+li { margin-bottom: 14px; }
+a { color: #FF9FD2; }

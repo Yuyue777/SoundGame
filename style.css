@@ -151,6 +151,16 @@ button {
   box-shadow: 6px 6px 0 0 #7B3FB0;
 }
 
+#credits-link {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  transform: translateX(-50%);
+  font-size: 14px;
+  line-height: 18px;
+  color: #C9A5F0;
+}
+
 .watcher { right: 230px; bottom: 54px; width: 42px; height: 12px; opacity: 0; animation: eyes 7s steps(1) infinite; }
 
 .bob { animation: bob 2.2s steps(2) infinite; }
