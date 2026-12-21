@@ -418,7 +418,92 @@ can confirm before moving on.
       this is the one key handled directly in `keydown` rather than in
       `tick`. It's a one-off toggle, not a held key, so checking it every
       frame would flicker. Ignore `e.repeat`.
-   7. **Arrow-key pad.** Four pixel-art arrow keys centered low on the
+   7. **Handmade title screen.** Susie's Inkscape drawing
+      (`images/title.svg`) replaces the old title art. The sound waves
+      are four drawings of the same bars, shown one at a time like a
+      flipbook. The animation is CSS inside the SVG file. The page loads
+      the SVG with `<img>`, where CSS animations play but scripts don't
+      run, so each screen stays one self-contained drawing.
+      1. **Copy the names into the IDs.** The four groups are already
+         labeled `sound_waves1` to `sound_waves4`, but a label is only
+         for people. CSS looks for the **ID**, which is still something
+         like `g2-3`. In Inkscape, open Object Properties for each group,
+         type its label into the ID field too, and click Set. Save, close
+         Inkscape, then rename the file with
+         `git mv images/Title.svg images/title.svg`, because most web
+         servers treat `T` and `t` as different letters.
+      2. **Hide and show one frame.** Open `title.svg` in the code
+         editor and add this just after the opening `<svg ...>` tag:
+         ```html
+         <style>
+           #sound_waves1 { animation: show-wave 0.8s steps(1) infinite; }
+
+           @keyframes show-wave {
+             0%        { opacity: 1; }
+             25%, 100% { opacity: 0; }
+           }
+         </style>
+         ```
+         `@keyframes` says what happens during one cycle: visible for
+         the first quarter, invisible for the rest. The `animation` line
+         says who does it, how long a cycle lasts, and that it repeats.
+         `steps(1)` makes it jump instead of fading. Verify by opening
+         the SVG in the browser: one set of bars blinks and the other
+         three stay put. Ask her to predict what happens without
+         `steps(1)`, then try it.
+      3. **Take turns.** Give all four the same animation
+         (`#sound_waves1, #sound_waves2, #sound_waves3, #sound_waves4 { ... }`).
+         They now blink together. Ask why, and what each frame needs. Then start each
+         one at a different point in the cycle:
+         ```css
+         #sound_waves2 { animation-delay: -0.6s; }
+         #sound_waves3 { animation-delay: -0.4s; }
+         #sound_waves4 { animation-delay: -0.2s; }
+         ```
+         A negative delay means "start as if already this far in".
+         `sound_waves2` starts 0.6s into a 0.8s cycle, so its turn comes
+         0.2s later. Have her work out the other two. Verify: exactly one set
+         of bars at any moment.
+      4. **Put it on the page.** In `index.html`, replace everything in
+         `#title-screen` except the credits link with:
+         ```html
+         <img id="title-art" src="images/title.svg" alt="Lost and Sound. Close your eyes, put headphones on.">
+         <button id="start" aria-label="Press start"></button>
+         ```
+         In `decor.js`, delete `buildTitleStars` and `buildSoundBars`
+         *and the lines that call them*. Ask what happens if a call
+         stays: `getElementById` returns `null`, and the error stops
+         every line after it, including `fitStage()`.
+      5. **Resize the stage.** The drawing is 16:9 and the stage is
+         16:10. Change 800 to 720 in `#stage` (`style.css`) and in
+         `fitStage` (`decor.js`). The old won screen's house gets cut off
+         at the bottom until that screen is redrawn.
+      6. **A real button over the drawn one.** An `<img>` is only a
+         picture, so the clickable part is a see-through HTML button on
+         top. In `style.css`, replace the `#title-screen` rule and add:
+         ```css
+         #title-screen { background: #100817; }
+         #title-art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+         #start {
+           position: absolute;
+           left: 478px;
+           top: 586px;
+           width: 324px;
+           height: 80px;
+           background: transparent;
+           border: none;
+         }
+         #start:hover { background: rgba(255, 111, 181, 0.3); }
+         ```
+         To find the numbers, give the button a red border and adjust
+         until it matches the drawing. `game.js` doesn't change: it finds
+         the button by its id, `start`. Verify that Start still begins a
+         round and EXIT comes back.
+      7. **Clean up.** Delete the title rules in `style.css` that nothing
+         uses now (`.frame`, `.word`, `.drip`, `.bar` and so on). Search
+         for each class name first: `.sprite`, `.scanlines` and
+         `#credits-link` are still in use.
+   8. **Arrow-key pad.** Four pixel-art arrow keys centered low on the
       playing screen, in keyboard layout (up on top; left, down, right
       below). Each one lights up pink while its key is held, so a
       watcher (or an interviewer) can see what the player is doing.
@@ -430,7 +515,7 @@ can confirm before moving on.
          In `decor.js`, write `buildArrowPad()`. It uses `addBlock` to
          make one `.key` div inside the pad and gives it the id
          `key-ArrowUp`. Call it next to `buildNightStars()`. In
-         `style.css`, position `#arrow-pad` (`left: 50%`, `top: 560px`,
+         `style.css`, position `#arrow-pad` (`left: 50%`, `top: 490px`,
          `transform: translateX(-50%)`) and give `.key` a 3px
          `#5B2A86` border. Verify: one empty purple square.
       2. **Four keys in a grid.** Loop over the four key names to make
