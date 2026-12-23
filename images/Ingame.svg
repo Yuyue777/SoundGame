@@ -460,10 +460,10 @@
        id="arrow_right" /><path
        style="fill:#180d25;stroke:#ececec;stroke-width:5.29167;stroke-miterlimit:0;stroke-dasharray:none;marker-end:url(#ConcaveTriangle-7);opacity:0"
        d="M 800.00001,412.98753 V 306.20733"
-       id="arrow_down" /><path
+       id="arrow_up" /><path
        style="fill:#180d25;stroke:#ececec;stroke-width:5.29167;stroke-miterlimit:0;stroke-dasharray:none;marker-end:url(#ConcaveTriangle-4);opacity:0"
        d="M 870.05887,342.92867 H 763.27867"
        id="arrow_left" /><path
        style="fill:#180d25;stroke:#ececec;stroke-width:5.29167;stroke-miterlimit:0;stroke-dasharray:none;marker-end:url(#ConcaveTriangle-8);opacity:0"
        d="m 800.00001,272.86981 v 106.7802"
-       id="arrow_up" /></g></svg>
+       id="arrow_down" /></g></svg>
