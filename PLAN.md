@@ -421,9 +421,10 @@ can confirm before moving on.
    7. **Handmade title screen.** Susie's Inkscape drawing
       (`images/title.svg`) replaces the old title art. The sound waves
       are four drawings of the same bars, shown one at a time like a
-      flipbook. The animation is CSS inside the SVG file. The page loads
-      the SVG with `<img>`, where CSS animations play but scripts don't
-      run, so each screen stays one self-contained drawing.
+      flipbook. The SVG's text goes right into the page, so our CSS and
+      JavaScript can reach any part of the drawing by its ID. All three
+      drawn screens work this way: name a part in Inkscape, then find it
+      in code.
       1. **Copy the names into the IDs.** The four groups are already
          labeled `sound_waves1` to `sound_waves4`, but a label is only
          for people. CSS looks for the **ID**, which is still something
@@ -432,26 +433,43 @@ can confirm before moving on.
          Inkscape, then rename the file with
          `git mv images/Title.svg images/title.svg`, because most web
          servers treat `T` and `t` as different letters.
-      2. **Hide and show one frame.** Open `title.svg` in the code
-         editor and add this just after the opening `<svg ...>` tag:
-         ```html
-         <style>
-           #sound_waves1 { animation: show-wave 0.8s steps(1) infinite; }
+      2. **Put it on the page.** In `index.html`, replace everything in
+         `#title-screen` except the credits link with
+         `<div class="drawing" id="title-art"></div>`, placed before the
+         link so it doesn't cover it. In `decor.js`,
+         delete `buildTitleStars` and `buildSoundBars` *and the lines
+         that call them*. Ask what happens if a call stays:
+         `getElementById` returns `null`, and the error stops every line
+         after it, including `fitStage()`. Then have her write
+         `loadDrawing(parentId, path)` there. It's the same `fetch` as in
+         `loadAudioBuffers`, but with `response.text()`, and the result
+         goes into the div's `innerHTML`. In `style.css`, replace the
+         `#title-screen` rule and size the drawing:
+         ```css
+         #title-screen { background: #100817; }
+         .drawing, .drawing svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+         ```
+         For now, call `loadDrawing('title-art', 'images/title.svg')` at
+         the bottom of `decor.js`. Verify: the title shows, and
+         `sound_waves1` can be found in the DevTools Elements panel.
+         START doesn't work yet, and the console shows an error because
+         `#start` is gone. Step 5 fixes both.
+      3. **Hide and show one frame.** In `style.css`:
+         ```css
+         #sound_waves1 { animation: show-wave 0.8s steps(1) infinite; }
 
-           @keyframes show-wave {
-             0%        { opacity: 1; }
-             25%, 100% { opacity: 0; }
-           }
-         </style>
+         @keyframes show-wave {
+           0%        { opacity: 1; }
+           25%, 100% { opacity: 0; }
+         }
          ```
          `@keyframes` says what happens during one cycle: visible for
          the first quarter, invisible for the rest. The `animation` line
          says who does it, how long a cycle lasts, and that it repeats.
-         `steps(1)` makes it jump instead of fading. Verify by opening
-         the SVG in the browser: one set of bars blinks and the other
-         three stay put. Ask her to predict what happens without
+         `steps(1)` makes it jump instead of fading. Verify: one set of
+         bars blinks and the other three stay put. Ask her to predict what happens without
          `steps(1)`, then try it.
-      3. **Take turns.** Give all four the same animation
+      4. **Take turns.** Give all four the same animation
          (`#sound_waves1, #sound_waves2, #sound_waves3, #sound_waves4 { ... }`).
          They now blink together. Ask why, and what each frame needs. Then start each
          one at a different point in the cycle:
@@ -464,104 +482,109 @@ can confirm before moving on.
          `sound_waves2` starts 0.6s into a 0.8s cycle, so its turn comes
          0.2s later. Have her work out the other two. Verify: exactly one set
          of bars at any moment.
-      4. **Put it on the page.** In `index.html`, replace everything in
-         `#title-screen` except the credits link with:
-         ```html
-         <img id="title-art" src="images/title.svg" alt="Lost and Sound. Close your eyes, put headphones on.">
-         <button id="start" aria-label="Press start"></button>
-         ```
-         In `decor.js`, delete `buildTitleStars` and `buildSoundBars`
-         *and the lines that call them*. Ask what happens if a call
-         stays: `getElementById` returns `null`, and the error stops
-         every line after it, including `fitStage()`.
-      5. **Resize the stage.** The drawing is 16:9 and the stage is
-         16:10. Change 800 to 720 in `#stage` (`style.css`) and in
-         `fitStage` (`decor.js`). The old won screen's house gets cut off
-         at the bottom until that screen is redrawn.
-      6. **A real button over the drawn one.** An `<img>` is only a
-         picture, so the clickable part is a see-through HTML button on
-         top. In `style.css`, replace the `#title-screen` rule and add:
-         ```css
-         #title-screen { background: #100817; }
-         #title-art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-         #start {
-           position: absolute;
-           left: 478px;
-           top: 586px;
-           width: 324px;
-           height: 80px;
-           background: transparent;
-           border: none;
+      5. **Make the drawn button work.** In Inkscape, group the START
+         rectangle with its text (Ctrl+G) and give the group the ID
+         `start`. The click listener in `game.js` still fails: the script
+         runs before the drawing has arrived, so there is no `#start`
+         yet. Let her find that in the console. The fix is to wait, as
+         with `await loadAudioBuffers()`. Move the `loadDrawing` call
+         from `decor.js` and the START listener into one function in
+         `game.js`:
+         ```js
+         async function loadScreens() {
+           await loadDrawing('title-art', 'images/title.svg');
+           document.getElementById('start').addEventListener('click', start);
          }
-         #start:hover { background: rgba(255, 111, 181, 0.3); }
+         loadScreens();
          ```
-         To find the numbers, give the button a red border and adjust
-         until it matches the drawing. `game.js` doesn't change: it finds
-         the button by its id, `start`. Verify that Start still begins a
-         round and EXIT comes back.
-      7. **Clean up.** Delete the title rules in `style.css` that nothing
+         Ask what happens without the `await`. In `style.css`, add
+         `#start { cursor: pointer; }` and a `#start:hover` rule of her
+         choice, such as `opacity: 0.8`. Verify that START begins a round
+         and EXIT comes back.
+      6. **Clean up.** Delete the title rules in `style.css` that nothing
          uses now (`.frame`, `.word`, `.drip`, `.bar` and so on). Search
          for each class name first: `.sprite`, `.scanlines` and
          `#credits-link` are still in use.
-   8. **Arrow-key pad.** Four pixel-art arrow keys centered low on the
-      playing screen, in keyboard layout (up on top; left, down, right
-      below). Each one lights up pink while its key is held, so a
-      watcher (or an interviewer) can see what the player is doing.
-      This is the first time Susie writes screen art herself: a builder
-      in `decor.js`, rules in `style.css`, and one function in
-      `game.js`. Each substep ends with something visible.
-      1. **One keycap.** In `index.html`, add an empty
-         `<div id="arrow-pad" aria-hidden="true">` on the playing screen.
-         In `decor.js`, write `buildArrowPad()`. It uses `addBlock` to
-         make one `.key` div inside the pad and gives it the id
-         `key-ArrowUp`. Call it next to `buildNightStars()`. In
-         `style.css`, position `#arrow-pad` (`left: 50%`, `top: 490px`,
-         `transform: translateX(-50%)`) and give `.key` a 3px
-         `#5B2A86` border. Verify: one empty purple square.
-      2. **Four keys in a grid.** Loop over the four key names to make
-         four cells with ids `key-ArrowUp`, `key-ArrowLeft` and so on.
-         Make `#arrow-pad` a CSS grid of 3 columns × 2 rows of 72px with
-         an 8px gap, and place each id with `grid-area` (for example
-         `#key-ArrowUp { grid-area: 1 / 2; }`). New idea: CSS grid. Ask
-         her to predict where each key lands before reloading.
-      3. **Light up held keys.** In `game.js`, write `showHeldArrows()`:
-         for each of the four key names, call
-         `document.getElementById('key-' + key).classList.toggle('lit', keys[key] === true)`,
-         then call it from `tick`. Add a `.key.lit` rule (pink
-         `#FF6FB5` fill, `#FFF7FC` border, `4px 4px 0 0 #7B3FB0`
-         shadow, the same look as PRESS START). Teaching points: the
-         loop updates the screen from `keys`, just as it updates the
-         player, so the input handlers still only record state. Ask why
-         it says `=== true` (a key that has never been pressed is
-         `undefined`, not `false`). Verify by holding up and left
-         together, which should light both keys.
-      4. **A pixel arrow from a text grid.** Draw an up arrow as a list
-         of 7 strings, 7 characters each, where `#` is a pixel:
+   8. **Handmade playing screen, with arrows.** Susie's drawing
+      (`images/Ingame.svg`) replaces the old playing screen. It has four
+      invisible arrows (`arrow_up`, `arrow_down`, `arrow_left`,
+      `arrow_right`), and each one appears while its key is held.
+      1. **Swap in the drawing.** In `index.html`, replace everything in
+         `#playing-screen` except the canvas and `#status` with
+         `<div class="drawing" id="playing-art"></div>`, placed first so
+         the map draws on top. In `decor.js`, delete `buildNightStars`
+         and its call. Load the drawing in `loadScreens`.
+      2. **MAP and EXIT.** Same as START: group each one in Inkscape,
+         with the IDs `map-button` and `end`, then move their listeners
+         into `loadScreens` after the `await`.
+      3. **Show one arrow by hand.** In DevTools, add the class `ArrowUp`
+         to `#playing-art`, and write the rule that reacts to it:
+         ```css
+         .ArrowUp #arrow_up { opacity: 1 !important; }
          ```
-         ...#...
-         ..###..
-         .#####.
-         #######
-         ..###..
-         ..###..
-         ..###..
+         Read it aloud: "an `arrow_up` inside something with class
+         `ArrowUp`". Let her try it without `!important` first. The
+         drawing's own `opacity:0` is an inline style, which normally
+         beats a stylesheet. Then she writes the other three.
+      4. **Connect the keys.** In `game.js`, write `showHeldArrows()`:
+         loop over the four key names, call
+         `art.classList.toggle(key, keys[key] === true)`, and call the
+         function from `tick`. The loop updates the screen from `keys`,
+         just as it updates the player, so the input handlers still only
+         record state. Ask why it says `=== true` (a key that has never
+         been pressed is `undefined`, not `false`).
+      5. **Fade and slide.** Add `transition: opacity 0.15s, transform 0.15s;`
+         to the four arrows. Then hold up and right together: all four are
+         drawn in the same spot, so they cross. Give each `.Arrow...` rule
+         a `transform: translate(x, y)` that slides it outward. Ask her to
+         predict the signs (y goes *down* the screen). The numbers are in
+         the drawing's 1600×1000 units. (One answer that clears the text:
+         up `0, -123px`, down `0, 37px`, left `-80px, -43px`,
+         right `80px, -43px`.)
+      6. *(Optional.)* **Curved turn arrows.** Left and right turn the
+         player in place rather than moving sideways, so curved arrows
+         would describe them better. Susie can redraw those two in
+         Inkscape, keeping the same IDs.
+   9. **Handmade win screen, with an explosion.** Susie's drawing
+      (`images/win.svg`) replaces the old win screen, and BOOM! bursts
+      outward when it appears.
+      1. **Swap in the drawing.** She does this one alone, including the
+         buttons (IDs `play-again` and `menu`). Delete `buildConfetti`,
+         `buildFireworks` and their calls.
+      2. **Group BOOM.** The `boom` path already has a `transform` (its
+         tilt), and a CSS `transform` would replace it. In Inkscape,
+         select BOOM, group it (Ctrl+G), and give the *group* the ID
+         `boom` after renaming the path to `boom_letters`. The path keeps
+         its tilt and the group does the growing.
+      3. **Grow.** Start with two keyframes:
+         ```css
+         #boom { animation: boom 0.7s ease-out; }
+
+         @keyframes boom {
+           0%   { transform: scale(0); }
+           100% { transform: scale(1); }
+         }
          ```
-         In each key, add an `.arrow` div (56×56px, inset 5px). Loop over
-         rows, then over characters, and for each `#` add an 8×8 `.px`
-         block at `left: x * 8`, `top: y * 8`. Ask her to predict the
-         size of the arrow before drawing it. It's the same block-by-block
-         approach as the title stars in `buildTitleStars`. For now every
-         key shows an up arrow. Pixels are `#5B2A86`, and `#2A1248` on a
-         lit key (`.key.lit .px`).
-      5. **Rotate each arrow.** Turn the key list into `[key, angle]`
-         pairs (`0`, `-90`, `180`, `90`) and give each `.arrow`
-         `transform: rotate(...)`. Ask why the rotation goes on the inner
-         `.arrow` and not the `.key` (the lit key's shadow would rotate
-         with it).
-      6. *(Optional.)* **Curved arrows for turning.** Left and right
-         turn the player in place rather than moving sideways, so a
-         curved arrow would describe them better. This needs a second
-         text grid, plus `scaleX(-1)` to mirror it for the other key.
+         To see it without playing a round, run
+         `showScreen('won-screen')` in the console. BOOM flies in from the
+         top left corner. Ask why: an SVG part scales around the whole
+         drawing's corner. Fix it by adding `transform-box: fill-box;` and
+         `transform-origin: center;` to `#boom`.
+      4. **Make it explode.** Growing past full size and settling back
+         makes it a burst. She adds keyframes in between and tunes them by
+         eye, for example 45% at `scale(1.4)` and 65% at `scale(0.9)`.
+         A little `rotate` adds a shake.
+      5. **Check that it replays.** Win twice. Un-hiding an element
+         restarts its CSS animations, so no JavaScript is needed.
+      6. **Clean up.** Delete the playing and win rules in `style.css`
+         that nothing uses now, searching for each name first.
+      7. *(Optional.)* **Keyboard and screen reader support.** A real
+         `<button>` can be reached with Tab, pressed with Enter or Space,
+         and is announced by screen readers. A drawn group gets none of
+         that, which matters for an audio game. Give each button group
+         `role="button"`, `tabindex="0"` and an `aria-label` (with
+         `setAttribute` in `loadScreens`, so Inkscape can't lose them),
+         plus a `keydown` listener for Enter and Space.
 
 That's the target for the portfolio version.
 
