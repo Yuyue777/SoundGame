@@ -16,33 +16,6 @@ function fitStage() {
   document.getElementById('stage').style.transform = `translate(-50%, -50%) scale(${scale})`;
 }
 
-// Title: plus-shaped stars around the frame.
-function buildTitleStars() {
-  const parent = document.getElementById('title-stars');
-  const stars = [[90, 120, '#FF9FD2'], [210, 640, '#C9A5F0'], [1130, 110, '#C9A5F0'], [1170, 600, '#FF9FD2'],
-                 [600, 70, '#FFB8DD'], [980, 690, '#C9A5F0'], [140, 400, '#FFB8DD'], [1180, 380, '#FF9FD2']];
-  for (const [x, y, color] of stars) {
-    const star = addBlock(parent, 'star', { left: x + 'px', top: y + 'px' });
-    addBlock(star, '', { left: '6px', top: '0', width: '6px', height: '18px', background: color });
-    addBlock(star, '', { left: '0', top: '6px', width: '18px', height: '6px', background: color });
-  }
-}
-
-// Title: the bouncing sound-wave bars. Each starts a little later in its
-// cycle, so they ripple instead of moving in unison.
-function buildSoundBars() {
-  const parent = document.getElementById('sound-bars');
-  const heights = [30, 54, 84, 60, 102, 72, 48, 90, 114, 78, 54, 96, 120, 84, 60, 102, 72, 42, 90, 66, 108, 54, 36, 24];
-  const colors = ['#C9A5F0', '#FF9FD2', '#FF6FB5', '#7B3FB0'];
-  heights.forEach((height, i) => {
-    const slot = addBlock(parent, 'bar-slot', {});
-    let className = 'bar';
-    let color = colors[i % colors.length];
-    if (i === 6) { className = 'bar hang'; height = 70; }        // hangs from the top
-    if (i === 15) { className = 'bar rogue'; color = '#C8102E'; } // the red one out of step
-    addBlock(slot, className, { height: height + 'px', background: color, animationDelay: -(i * 0.13) + 's' });
-  });
-}
 
 // Playing: faint twinkling stars.
 function buildNightStars() {
@@ -93,9 +66,10 @@ function buildFireworks() {
     }
   }
 }
+async function loadDrawing(parentId, path){
+  
+}
 
-buildTitleStars();
-buildSoundBars();
 buildNightStars();
 buildConfetti();
 buildFireworks();
