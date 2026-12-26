@@ -13,6 +13,28 @@
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
+   <style>
+
+      #sound_waves1, #sound_waves2, #sound_waves3, #sound_waves4{
+         opacity: 0;
+         animation-name: onoff1;
+         animation-duration: 2s;
+         animation-iteration-count: infinite;
+         animation-timing-function: steps(1);
+      }
+     
+      @keyframes onoff1 {
+         0% {opacity: 1.0;}
+         25% {opacity: 0;}
+         100% {opacity: 1.0;}
+      }
+     
+      #sound_waves1{animation-delay:0s;}
+      #sound_waves2{animation-delay:0.5s;}
+      #sound_waves3{animation-delay:1.0s;}
+      #sound_waves4{animation-delay:1.5s;}
+
+   </style>
   <sodipodi:namedview
      id="namedview1"
      pagecolor="#505050"
