@@ -57,6 +57,14 @@ button {
   color: #E9D8FF;
 }
 
+.drawing, .drawing svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
 .star { position: absolute; width: 18px; height: 18px; }
 .star div { position: absolute; }
 

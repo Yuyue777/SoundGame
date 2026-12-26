@@ -67,8 +67,13 @@ function buildFireworks() {
   }
 }
 async function loadDrawing(parentId, path){
-  
+  const parent = document.getElementById(parentId);
+  const response = await fetch(path);
+  const svgArt = await response.text();
+  parent.innerHTML = svgArt;
 }
+
+loadDrawing("title-art", "images/title.svg");
 
 buildNightStars();
 buildConfetti();
