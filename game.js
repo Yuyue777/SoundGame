@@ -30,12 +30,14 @@ async function loadScreens(){
   await loadDrawing("playing-art", "images/ingame.svg")
   document.getElementById('map').addEventListener('click', toggleMinimap);
   document.getElementById('end').addEventListener('click', end);
+
+  await loadDrawing("won-art", "images/win.svg")
+  document.getElementById('play-again').addEventListener('click', start);
+  document.getElementById('menu').addEventListener('click',() => showScreen('title-screen'));
 }
 
 loadScreens();
 
-document.getElementById('play-again').addEventListener('click', start);
-document.getElementById('menu').addEventListener('click',() => showScreen('title-screen'));
 
 window.addEventListener('keydown', (e) => {
   keys[e.key] = true;
