@@ -49,11 +49,20 @@ window.addEventListener('keyup', (e) => {
 
 let lastTime;  // timestamp of the previous frame, in seconds; undefined until the first frame runs
 
+function showHeldArrows() {
+  const art = document.getElementById('playing-art');
+  for (const key of ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']) {
+    art.classList.toggle(key, keys[key] === true);
+  }
+}
+
 function tick(now) {
   // timing calculations
   const t = now / 1000;
   const dt = lastTime == null ? 0 : t - lastTime;
   lastTime = t;
+
+  showHeldArrows();
   
   if (keys['ArrowUp']) {
     player.x += speed * dt * Math.cos(player.heading);

@@ -385,3 +385,9 @@ button {
 #sound_waves2 { animation-delay: 0.5s; }
 #sound_waves3 { animation-delay: 1s; }
 #sound_waves4 { animation-delay: 1.5s; }
+
+/* playing screen arrows */
+.ArrowUp #arrow_up { opacity: 1!important; }
+.ArrowDown #arrow_down { opacity: 1!important; }
+.ArrowLeft #arrow_left { opacity: 1!important; }
+.ArrowRight #arrow_right { opacity: 1!important; }
