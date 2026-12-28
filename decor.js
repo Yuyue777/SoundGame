@@ -73,7 +73,7 @@ async function loadDrawing(parentId, path){
   parent.innerHTML = svgArt;
 }
 
-loadDrawing("title-art", "images/title.svg");
+// loadDrawing("title-art", "images/title.svg");
 
 buildNightStars();
 buildConfetti();

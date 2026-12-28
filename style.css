@@ -356,3 +356,32 @@ button {
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; }
 }
+
+/*start button*/
+#start {
+  cursor: pointer;
+}
+
+#start:hover {
+  opacity: 0.8;
+}
+
+/* title sound waves */
+#sound_waves1, #sound_waves2, #sound_waves3, #sound_waves4 {
+  opacity: 0;
+  animation-name: onoff1;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+  animation-timing-function: steps(1);
+}
+
+@keyframes onoff1 {
+  0% { opacity: 1; }
+  25% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+#sound_waves1 { animation-delay: 0s; }
+#sound_waves2 { animation-delay: 0.5s; }
+#sound_waves3 { animation-delay: 1s; }
+#sound_waves4 { animation-delay: 1.5s; }

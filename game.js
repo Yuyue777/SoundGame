@@ -23,8 +23,13 @@ const NEAR_PROXIMITY = 0.5;
 const FAR_PROXIMITY = 3;
 const WIN_RADIUS = 0.5;
 
+async function loadScreens(){
+  await loadDrawing("title-art", "images/title.svg");
+  document.getElementById('start').addEventListener('click', start);
+}
+
+loadScreens();
 document.getElementById('map-button').addEventListener('click', toggleMinimap);
-document.getElementById('start').addEventListener('click', start);
 document.getElementById('end').addEventListener('click', end);
 document.getElementById('play-again').addEventListener('click', start);
 document.getElementById('menu').addEventListener('click',() => showScreen('title-screen'));
