@@ -391,3 +391,17 @@ button {
 .ArrowDown #arrow_down { opacity: 1!important; }
 .ArrowLeft #arrow_left { opacity: 1!important; }
 .ArrowRight #arrow_right { opacity: 1!important; }
+
+/* win screen explosion */
+#boom {
+  animation: boom-burst 0.7s ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes boom-burst {
+  0%   { transform: scale(0); }
+  45%  { transform: scale(1.4); }
+  65%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
