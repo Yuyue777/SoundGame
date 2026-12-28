@@ -24,12 +24,12 @@
      inkscape:deskcolor="#505050"
      inkscape:document-units="mm"
      inkscape:zoom="0.65682148"
-     inkscape:cx="920.3414"
-     inkscape:cy="516.88322"
+     inkscape:cx="972.10585"
+     inkscape:cy="649.3393"
      inkscape:window-width="2240"
      inkscape:window-height="1202"
-     inkscape:window-x="257"
-     inkscape:window-y="282"
+     inkscape:window-x="-89"
+     inkscape:window-y="41"
      inkscape:window-maximized="0"
      inkscape:current-layer="layer1"
      showgrid="true"
@@ -87,13 +87,12 @@
      inkscape:groupmode="layer"
      id="layer1">
     <rect
-       style="opacity:1;fill:#100817;fill-opacity:1;stroke:#ffffff;stroke-width:0.277939;stroke-linejoin:miter;stroke-dasharray:none;stroke-dashoffset:0"
+       style="opacity:1.0;fill:#180d25;fill-opacity:1;stroke:#ffffff;stroke-width:0.277939;stroke-linejoin:miter;stroke-dasharray:none;stroke-dashoffset:0"
        id="rect161"
        width="470.64267"
        height="264.73651"
        x="7.077549"
-       y="7"
-       sodipodi:insensitive="true" />
+       y="7" />
     <g
        id="g1"
        inkscape:label="g1"
