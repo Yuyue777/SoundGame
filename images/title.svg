@@ -28,8 +28,8 @@
      inkscape:cy="649.3393"
      inkscape:window-width="2240"
      inkscape:window-height="1202"
-     inkscape:window-x="-89"
-     inkscape:window-y="41"
+     inkscape:window-x="-71"
+     inkscape:window-y="692"
      inkscape:window-maximized="0"
      inkscape:current-layer="layer1"
      showgrid="true"
@@ -87,12 +87,13 @@
      inkscape:groupmode="layer"
      id="layer1">
     <rect
-       style="opacity:1.0;fill:#180d25;fill-opacity:1;stroke:#ffffff;stroke-width:0.277939;stroke-linejoin:miter;stroke-dasharray:none;stroke-dashoffset:0"
+       style="opacity:0.980932;fill:#180d25;fill-opacity:1;stroke:#ffffff;stroke-width:0.277939;stroke-linejoin:miter;stroke-dasharray:none;stroke-dashoffset:0"
        id="rect161"
        width="470.64267"
        height="264.73651"
        x="7.077549"
-       y="7" />
+       y="7"
+       sodipodi:insensitive="true" />
     <g
        id="g1"
        inkscape:label="g1"

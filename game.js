@@ -26,11 +26,14 @@ const WIN_RADIUS = 0.5;
 async function loadScreens(){
   await loadDrawing("title-art", "images/title.svg");
   document.getElementById('start').addEventListener('click', start);
+
+  await loadDrawing("playing-art", "images/ingame.svg")
+  document.getElementById('map').addEventListener('click', toggleMinimap);
+  document.getElementById('end').addEventListener('click', end);
 }
 
 loadScreens();
-document.getElementById('map-button').addEventListener('click', toggleMinimap);
-document.getElementById('end').addEventListener('click', end);
+
 document.getElementById('play-again').addEventListener('click', start);
 document.getElementById('menu').addEventListener('click',() => showScreen('title-screen'));
 

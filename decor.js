@@ -17,19 +17,6 @@ function fitStage() {
 }
 
 
-// Playing: faint twinkling stars.
-function buildNightStars() {
-  const parent = document.getElementById('night-stars');
-  const positions = [[120, 90], [480, 60], [860, 70], [1200, 320], [90, 640], [560, 690], [1000, 520], [260, 330], [760, 470]];
-  positions.forEach(([x, y], i) => {
-    addBlock(parent, 'night-star', {
-      left: x + 'px', top: y + 'px',
-      background: i % 2 === 0 ? '#C9A5F0' : '#FF9FD2',
-      animationDelay: -(i * 1.9) + 's',
-    });
-  });
-}
-
 // Found home: falling confetti, spread across the width.
 function buildConfetti() {
   const parent = document.getElementById('confetti');
@@ -75,7 +62,6 @@ async function loadDrawing(parentId, path){
 
 // loadDrawing("title-art", "images/title.svg");
 
-buildNightStars();
 buildConfetti();
 buildFireworks();
 fitStage();

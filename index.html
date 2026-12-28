@@ -19,26 +19,9 @@
 
   <!-- 2. Playing -->
   <section class="screen" id="playing-screen" hidden>
-    <div id="night-stars" aria-hidden="true"></div>
-    <img class="sprite" id="moon" src="sprites/1x/moon.png" alt="">
-    <img class="sprite" id="ghost-shadow" src="sprites/1x/ghost_shadow.png" alt="">
-
-    <div class="hint">
-      <p class="hint-title">close your eyes</p>
-      <p class="hint-sub">listen for home · don't let them hear you</p>
-    </div>
-
+    <div class="drawing" id="playing-art"></div>
     <canvas id="minimap" width="320" height="320" hidden></canvas>
     <p id="status" hidden></p>
-
-    <div class="controls">
-      <span>↑ ↓ walk</span>
-      <span>← → turn</span>
-      <span>M map</span>
-    </div>
-    <button id="map-button" class="ghost-button" aria-label="Show map">MAP</button>
-    <button id="end" class="ghost-button" aria-label="Quit to title">EXIT</button>
-    <div class="scanlines"></div>
   </section>
 
   <!-- 3. Found home -->
