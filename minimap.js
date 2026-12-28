@@ -67,7 +67,8 @@ function drawMinimap(player, voices, homeIndex) {
   for (const v of things) {
     const [sx, sy] = toScreen(...v.getPosition());
     g.fillStyle = v === home ? '#f5c518' : '#e5383b';
-    g.beginPath(); g.arc(sx, sy, 6, 0, 2 * Math.PI); g.fill();
+    const radius = v === home ? WIN_RADIUS * scale : 6;
+    g.beginPath(); g.arc(sx, sy, radius, 0, 2 * Math.PI); g.fill();
   }
 
   // Player: dot plus an arrow along the heading. Forward in world space is

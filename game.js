@@ -21,7 +21,7 @@ const HOME_DISTANCE = 13;
 //between NEAR and FAR -> partial proximity effect
 const NEAR_PROXIMITY = 0.5;
 const FAR_PROXIMITY = 3;
-const WIN_RADIUS = 0.5;
+const WIN_RADIUS = 1.5;
 
 async function loadScreens(){
   await loadDrawing("title-art", "images/title.svg");
