@@ -1,3 +1,5 @@
+// WRITTEN BY CLAUDE (AI), under Marc Evanstein's guidance. Not Susie's work.
+
 // Fake air absorption for Resonance Audio.
 //
 // Real air swallows high frequencies over distance, so a far-off source

@@ -1,3 +1,6 @@
+// WRITTEN BY CLAUDE (AI), under Marc Evanstein's guidance.
+// A teaching version of game.js, which is mostly Susie's code.
+
 // Stage 04: a room model, and how far away a source can be heard.
 let ctx, scene, osc, osc2, lfo, statusBox;
 

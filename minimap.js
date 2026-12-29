@@ -1,3 +1,6 @@
+// WRITTEN BY CLAUDE (AI), under Marc Evanstein's guidance.
+// Susie's part: drawing home at its real size (the WIN_RADIUS line).
+
 // Debug minimap: a top-down view of the room, drawn on a <canvas>.
 //
 // The game is audio-only, but while building it we want to *see* where

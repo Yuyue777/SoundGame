@@ -1,3 +1,6 @@
+// WRITTEN BY CLAUDE (AI), under Marc Evanstein's guidance.
+// A teaching version of game.js, which is mostly Susie's code.
+
 // Stage 05: a game loop that runs every frame and moves the source in a circle.
 let ctx, scene, source, osc, osc2, lfo, statusBox;
 

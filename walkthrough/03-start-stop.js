@@ -1,3 +1,6 @@
+// WRITTEN BY CLAUDE (AI), under Marc Evanstein's guidance.
+// A teaching version of game.js, which is mostly Susie's code.
+
 // Stage 03: an End button, and a Start button that works more than once.
 let ctx, scene, osc, osc2, lfo, statusBox;
 

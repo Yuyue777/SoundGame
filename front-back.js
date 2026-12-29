@@ -1,3 +1,5 @@
+// WRITTEN BY CLAUDE (AI), under Marc Evanstein's guidance. Not Susie's work.
+
 // Fake a front/back cue for Resonance Audio.
 //
 // Telling front from back is the brittlest part of binaural hearing — the

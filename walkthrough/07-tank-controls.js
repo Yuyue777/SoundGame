@@ -1,3 +1,6 @@
+// WRITTEN BY CLAUDE (AI), under Marc Evanstein's guidance.
+// A teaching version of game.js, which is mostly Susie's code.
+
 // Stage 07: tank controls — left/right turn, up/down move the way you're facing.
 let ctx, scene, source, osc, osc2, lfo, statusBox;
 let keys = {};

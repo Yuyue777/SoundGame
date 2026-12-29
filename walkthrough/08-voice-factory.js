@@ -1,3 +1,6 @@
+// WRITTEN BY CLAUDE (AI), under Marc Evanstein's guidance.
+// A teaching version of game.js, which is mostly Susie's code.
+
 // Stage 08: a voice factory, so we can have more than one sound.
 let ctx, scene, voices = [], statusBox;
 let keys = {};

@@ -1,3 +1,6 @@
+// WRITTEN BY CLAUDE (AI), under Marc Evanstein's guidance.
+// A teaching version of game.js, which is mostly Susie's code.
+
 // Stage 11: enemies and home are sound files, loaded and looped.
 let ctx, scene, voices = [], statusBox;
 let keys = {};

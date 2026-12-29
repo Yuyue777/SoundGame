@@ -1,3 +1,6 @@
+// WRITTEN BY CLAUDE (AI), under Marc Evanstein's guidance.
+// A teaching version of game.js, which is mostly Susie's code.
+
 // Stage 10: drop-in helpers for distance (air absorption) and front/back cues.
 let ctx, scene, voices = [], statusBox;
 let keys = {};

@@ -1,3 +1,6 @@
+// WRITTEN BY CLAUDE (AI), under Marc Evanstein's guidance.
+// A teaching version of game.js, which is mostly Susie's code.
+
 // Audio-only navigation game: input, game loop, and voice factories.
 let ctx, scene, voices = [], statusBox;
 let keys = {};

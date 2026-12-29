@@ -1,3 +1,5 @@
+> **WRITTEN BY CLAUDE (AI), under Marc Evanstein's guidance.** Not Susie's work.
+
 # Audio-Only 3D Navigation Game
 
 A browser game played entirely through binaural 3D audio. The player
@@ -62,9 +64,10 @@ You're working with Marc, who is experienced. Be direct and technical.
 ## Project conventions
 
 - **No build system.** The game code is `index.html` and `game.js`.
-  `style.css` and `decor.js` hold the screen art; `minimap.js`,
-  `air-absorption.js` and `front-back.js` are drop-in helpers. Libraries
-  load from CDN via `<script>` tags.
+  `style.css` styles the screens, and `decor.js` scales them and loads
+  the drawings from `images/`; `minimap.js`, `air-absorption.js` and
+  `front-back.js` are drop-in helpers. Libraries load from CDN via
+  `<script>` tags.
 - **One shared `AudioContext`.** Created on the Start-button click (user
   gesture required) and handed to Resonance Audio. Every audio node in
   the project is created from this same context. Never instantiate a

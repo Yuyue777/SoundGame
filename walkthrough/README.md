@@ -1,3 +1,5 @@
+> **WRITTEN BY CLAUDE (AI), under Marc Evanstein's guidance.** Not Susie's work.
+
 # Code Walkthrough
 
 `game.js` has grown over many lessons. This folder rebuilds it in twelve

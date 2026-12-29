@@ -1,3 +1,5 @@
+> **WRITTEN BY CLAUDE (AI), under Marc Evanstein's guidance.** Not Susie's work.
+
 # Build Plan
 
 Architecture and step-by-step build order for the audio-only navigation

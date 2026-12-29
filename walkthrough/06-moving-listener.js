@@ -1,3 +1,6 @@
+// WRITTEN BY CLAUDE (AI), under Marc Evanstein's guidance.
+// A teaching version of game.js, which is mostly Susie's code.
+
 // Stage 06: arrow keys move the player, and the listener follows.
 let ctx, scene, source, osc, osc2, lfo, statusBox;
 let keys = {};

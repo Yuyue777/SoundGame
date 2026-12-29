@@ -1,3 +1,6 @@
+// WRITTEN BY CLAUDE (AI), under Marc Evanstein's guidance.
+// A teaching version of game.js, which is mostly Susie's code.
+
 // Stage 02: a richer synth voice — two saws a fifth apart, pulsed by an LFO.
 let ctx, scene, statusBox;
 

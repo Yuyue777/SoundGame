@@ -1,3 +1,7 @@
+/* WRITTEN BY CLAUDE (AI), under Marc Evanstein's guidance.
+   Susie's parts, based on examples in PLAN.md: .drawing, the start button,
+   title sound waves, playing screen arrows, and win screen explosion. */
+
 /* Lost & Sound screens. Every screen is a fixed 1280×800 canvas;
    decor.js scales #stage to fit the window. */
 
