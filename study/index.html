@@ -1,0 +1,216 @@
+<!doctype html>
+<!-- WRITTEN BY CLAUDE (AI), under Marc Evanstein's guidance. Not Susie's work. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost &amp; Sound flashcards</title>
+<style>
+  :root { color-scheme: dark; }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto; max-width: 1100px; padding: 24px 16px 48px;
+    background: #140A22; color: #E9D8FF;
+    font: 17px/1.55 system-ui, sans-serif;
+  }
+  h1 { font-size: 20px; margin: 0; }
+  header, .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  select, button {
+    font: inherit; color: inherit; background: #2A1842;
+    border: 1px solid #6B4A94; border-radius: 8px; padding: 8px 14px;
+  }
+  button { cursor: pointer; min-height: 44px; }
+  button:hover { background: #3A2458; }
+  button:focus-visible, select:focus-visible { outline: 3px solid #F5C518; outline-offset: 2px; }
+  #progress { color: #C9A5F0; font-size: 15px; margin: 16px 0 8px; }
+  #card { background: #1F1133; border: 1px solid #4A3070; border-radius: 12px; padding: 20px; }
+  .tags { font-size: 14px; color: #C9A5F0; }
+  .kind { font-weight: 600; color: #8FE3C0; }
+  .kind.variation { color: #FFB86B; }
+  pre {
+    background: #0A0510; border-radius: 8px; padding: 14px; margin: 14px 0;
+    white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.55 ui-monospace, Menlo, Consolas, monospace;
+  }
+  .snippets { display: grid; gap: 0 16px; margin: 14px 0; }
+  .snippets > div { min-width: 0; } /* keeps the two columns equal */
+  .snippets h2 { font-size: 14px; margin: 0; color: #FFB86B; }
+  .snippets .original h2 { color: #8FE3C0; }
+  .snippets pre { margin: 6px 0; }
+  @media (min-width: 800px) { .snippets.pair { grid-template-columns: 1fr 1fr; } }
+  p code, li code { background: #0A0510; border-radius: 4px; padding: 1px 5px; font-size: 0.88em; }
+  ol { padding-left: 24px; margin: 0; }
+  li + li { margin-top: 8px; }
+  #back { border-top: 1px solid #4A3070; margin-top: 18px; padding-top: 4px; }
+  .actions { display: flex; gap: 12px; margin-top: 16px; }
+  .actions button { flex: 1; }
+  .hint { color: #C9A5F0; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Lost &amp; Sound flashcards</h1>
+  <select id="deck" aria-label="Choose cards"></select>
+</header>
+
+<p id="progress"></p>
+
+<main id="card">
+  <div class="tags"><span id="kind" class="kind"></span> · <span id="topic"></span></div>
+  <div id="snippets" class="snippets">
+    <div id="original-side" class="original">
+      <h2>Original</h2>
+      <pre><code id="original"></code></pre>
+    </div>
+    <div>
+      <h2 id="code-label">Variation</h2>
+      <pre><code id="code"></code></pre>
+    </div>
+  </div>
+  <ol id="questions"></ol>
+  <div id="back" hidden></div>
+</main>
+
+<div id="front-actions" class="actions">
+  <button id="reveal">Show answer</button>
+</div>
+<div id="back-actions" class="actions" hidden>
+  <button id="again">Again</button>
+  <button id="got">Got it</button>
+</div>
+<p id="hint" class="hint">Say your answer out loud before you look. Keys: Space = show answer, 1 = again, 2 = got it.</p>
+
+<section id="done" hidden>
+  <p id="summary"></p>
+  <button id="restart">Shuffle and go again</button>
+</section>
+
+<script src="cards.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+
+// Cards whose latest first try was "Again", kept between visits. Keyed by snippet
+// and question, so adding or reordering cards doesn't mix them up.
+const STORAGE_KEY = 'lost-and-sound-missed';
+const cardKey = (card) => card.code + card.ask[0];
+let missed = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+
+let queue = [];         // cards left this round; queue[0] is showing
+let retried = new Set(); // cards already answered "Again" this round
+let total = 0;
+
+function shuffle(cards) {
+  const result = [...cards];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+// Turn `backticks` into <code>, using text nodes so the snippets are never parsed as HTML.
+function fillText(element, text) {
+  text.split('`').forEach((part, i) => {
+    if (i % 2 === 0) {
+      element.append(part);
+    } else {
+      const code = document.createElement('code');
+      code.textContent = part;
+      element.append(code);
+    }
+  });
+  return element;
+}
+
+function fillDeckMenu() {
+  const chosen = $('deck').value || 'all';
+  const missedCount = CARDS.filter((c) => missed.has(cardKey(c))).length;
+  const topics = [...new Set(CARDS.map((c) => c.topic))];
+  $('deck').replaceChildren(
+    new Option(`All cards (${CARDS.length})`, 'all'),
+    new Option(`Cards I missed (${missedCount})`, 'missed'),
+    ...topics.map((t) => new Option(`${t} (${CARDS.filter((c) => c.topic === t).length})`, t)),
+  );
+  $('deck').value = chosen;
+}
+
+function startRound() {
+  const deck = $('deck').value;
+  queue = shuffle(CARDS.filter((c) =>
+    deck === 'all' || (deck === 'missed' ? missed.has(cardKey(c)) : c.topic === deck)));
+  total = queue.length;
+  retried = new Set();
+  showCard();
+}
+
+function showCard() {
+  const finished = queue.length === 0;
+  $('done').hidden = !finished;
+  $('card').hidden = $('front-actions').hidden = $('hint').hidden = finished;
+  $('back').hidden = $('back-actions').hidden = true;
+
+  if (finished) {
+    $('progress').textContent = '';
+    $('summary').textContent = total === 0
+      ? 'No cards here right now. Pick another set from the menu.'
+      : `Done! You knew ${total - retried.size} of ${total} on the first try.`;
+    return;
+  }
+
+  const card = queue[0];
+  $('progress').textContent = `${total - queue.length} of ${total} done`;
+  $('kind').textContent = card.kind === 'game' ? 'From your game' : 'Variation (changed on purpose)';
+  $('kind').className = 'kind ' + card.kind;
+  $('topic').textContent = card.topic;
+  $('code').textContent = card.code;
+  const isVariation = card.kind === 'variation';
+  $('snippets').classList.toggle('pair', isVariation);
+  $('original-side').hidden = $('code-label').hidden = !isVariation;
+  $('original').textContent = isVariation ? card.original : '';
+  $('questions').replaceChildren(...card.ask.map((q) => fillText(document.createElement('li'), q)));
+  $('back').replaceChildren(...card.answer.map((a) => fillText(document.createElement('p'), a)));
+}
+
+function reveal() {
+  $('back').hidden = $('back-actions').hidden = false;
+  $('front-actions').hidden = true;
+}
+
+function grade(knewIt) {
+  const card = queue.shift();
+  if (!knewIt) {
+    retried.add(card);
+    missed.add(cardKey(card));
+    queue.splice(Math.min(4, queue.length), 0, card); // comes back a few cards later
+  } else if (!retried.has(card)) {
+    missed.delete(cardKey(card)); // only a first-try success clears it
+  }
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...missed]));
+  fillDeckMenu();
+  showCard();
+}
+
+$('deck').addEventListener('change', () => { startRound(); $('deck').blur(); });
+$('reveal').addEventListener('click', reveal);
+$('again').addEventListener('click', () => grade(false));
+$('got').addEventListener('click', () => grade(true));
+$('restart').addEventListener('click', startRound);
+
+window.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'SELECT' || e.repeat || queue.length === 0) return;
+  if (e.key === ' ' && $('back').hidden) {
+    e.preventDefault(); // otherwise Space also scrolls or presses a focused button
+    reveal();
+  } else if (!$('back').hidden && e.key === '1') {
+    grade(false);
+  } else if (!$('back').hidden && e.key === '2') {
+    grade(true);
+  }
+});
+
+fillDeckMenu();
+startRound();
+</script>
+</body>
+</html>
