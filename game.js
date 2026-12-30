@@ -1,3 +1,7 @@
+// THIS FILE IS THE PRIMARY FILE HAND_CODED BY SUSIE(YUYUE)
+// Both "yuyue777"and "Susie" refer to the same author(me) - Different Git usernames on two computers
+
+
 // Audio-only navigation game: input, game loop, and voice factories.
 let ctx, scene, voices = [], statusBox;
 let keys = {};
